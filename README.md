@@ -2,6 +2,10 @@
 
 Run the examples from this checkout with the **.NET 10 SDK or later**. The C# files in `comparison/` and `examples/` declare their own NuGet packages. Sign in with `copilot login`; the comparison also needs the native Copilot CLI, its GitHub MCP read tools, access to `gpt-6.2-astra`, and access to public GitHub. See [SETUP.md](SETUP.md) for the labs.
 
+For standalone, file-by-file examples of **prompts, skills, and agents**, see the [Demo index](Demo/README.md).
+
+For hands-on practice with **typed JSON responses**, try the [local Work IQ exercises](Exercises/README.md): list tomorrow's meetings, then summarize your last recorded meeting from its transcript or recap.
+
 | Show | Run from the repository root | What to look for |
 |---|---|---|
 | [Two live Dumpify reports](comparison/Compare.cs) | `dotnet run --file comparison/Compare.cs` | CLI chooses its own GitHub tool calls; C# fetches issues and comments directly. Both emit JSON. |
