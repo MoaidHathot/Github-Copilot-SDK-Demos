@@ -55,6 +55,7 @@ Each sequential demo uses one session. Each turn finishes before the next starts
 | [05 Agent-scoped tool](06_agents/05_AgentScopedTool.cs) | `Agents.Default.ExcludedTools` hides `scan_code` from the parent. The security agent's `Tools` allows it. Watch `task` → security agent → `scan_code` → the C# scanner's `SEC-904` finding. |
 | [06 Specialist routing](06_agents/06_SpecialistRouting.cs) | One session registers security, performance and maintainability specialists. A full review calls all three; a narrower user prompt changes which workers start. |
 | [07 Implementor/reviewer discussion](06_agents/07_ImplementorReviewer.cs) | The parent relays the implementor's draft to the reviewer, then passes the draft **and the actual critique** back to the implementor for a revision and a test. Each round prints the runtime events and answer. |
+| [08 Per-agent models and tools](06_agents/08_PerAgentModelsAndTools.cs) | In one session, `inventory` gets one model and `keyboard_stock`; `pricing` gets a different model and `keyboard_price`. The parent delegates both lookups and combines their results. |
 
 To compare routing, run the **same registration** with two different prompts. The timestamped `START`/`DONE` lines identify who actually ran:
 
@@ -62,6 +63,8 @@ To compare routing, run the **same registration** with two different prompts. Th
 dotnet run --file Demo/06_agents/06_SpecialistRouting.cs
 dotnet run --file Demo/06_agents/06_SpecialistRouting.cs -- "Focus only on repeated database work."
 ```
+
+Run **08** with `dotnet run --file Demo/06_agents/08_PerAgentModelsAndTools.cs`. It uses two IDs from your account's model catalog; pass `-- <inventory-model-id> <pricing-model-id>` to choose them. `ModelPolicy.Required` prevents fallback to the parent model. Compare `[CONFIG]` with `[TOOL]` and `[DONE]`: each specialist has its own tool allowlist, and `Agents.Default.ExcludedTools` hides both custom tools from the coordinator.
 
 ### [07 · Sessions](07_sessions/)
 
