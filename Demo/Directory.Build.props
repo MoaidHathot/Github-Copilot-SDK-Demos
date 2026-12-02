@@ -1,0 +1,7 @@
+<Project>
+  <!-- The hashed runfile temp path can push nested Copilot runtime assets past MAX_PATH. -->
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' and $(MSBuildProjectName.EndsWith('.cs'))">
+    <ArtifactsPath>$(MSBuildProjectDirectory)/artifacts</ArtifactsPath>
+    <IncludeProjectNameInArtifactsPaths>true</IncludeProjectNameInArtifactsPaths>
+  </PropertyGroup>
+</Project>

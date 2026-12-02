@@ -113,7 +113,9 @@ async Task<Reply> RunCliAsync(Action<string> show)
         "--add-github-mcp-tool", "list_issues", "--add-github-mcp-tool", "issue_read",
         "--available-tools", "mcp:github-mcp-server-list_issues", "mcp:github-mcp-server-issue_read",
         "--allow-tool", "github-mcp-server(list_issues)", "github-mcp-server(issue_read)",
-        "--usage-output-file", usagePath, "-p", prompt
+        "--usage-output-file", usagePath,
+        // The Windows copilot.exe shim can't forward multiline arguments to npm's copilot.cmd.
+        "-p", prompt.ReplaceLineEndings(" ")
     ];
     foreach (string arg in arguments)
     {

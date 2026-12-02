@@ -8,6 +8,10 @@ dotnet run --file Demo/05_skills/01_SkillOptions.cs
 dotnet run --file Demo/06_agents/03_AgentOrchestration.cs
 ```
 
+### [00 · Foundation](00_Foundation/)
+
+[01 Streaming events](00_Foundation/01_StreamingEvents.cs) prints the assistant's text as it arrives. Enable `Events.Streaming`, subscribe to `AssistantMessageDeltaEvent` before sending, and watch the same turn end with `SessionIdleEvent`.
+
 ### [02 · Tools](02_Tools/) · local Zakira.Recall MCP
 
 [06 Local Zakira.Recall](02_Tools/06_LocalMcp_ZakiraRecall.cs) launches `recall mcp` over stdio. Install the [Zakira.Recall](https://github.com/MoaidHathot/Zakira.Recall) .NET tool and make sure `recall --help` works in the terminal where you run the demo:
@@ -86,3 +90,13 @@ dotnet run --file Demo/07_sessions/03_DurableSessions.cs -- delete $id
 ```
 
 Compare the recovered code with the one printed by `start`. Disposing a handle preserves the stored history; deleting the session removes it. On resume, supply the tool configuration the new host should use.
+
+### [08 · Live workday](08_live/README.md)
+
+| File | What to look for |
+|---|---|
+| [00 Meeting prep](08_live/00_MeetingPrep.cs) | Outlook finds the actual occurrences. For each one, the session looks up the previous meeting and checks Work IQ for preparation you owe. |
+| [01 Review queue](08_live/01_ReviewQueue.cs) | An agent with an Azure CLI skill distinguishes PRs awaiting your review from your own PRs worth checking for merge. |
+| [02 My Day](08_live/02_MyDay.cs) | A coordinator hands the actual agenda to a prep specialist, asks another to check Teams, Outlook and Work IQ for open requests, and combines their evidence with a live PR queue. |
+
+[Connection settings and run commands](08_live/README.md). Meeting prep and My Day take an optional `yyyy-MM-dd` after `--`.
