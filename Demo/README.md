@@ -8,6 +8,18 @@ dotnet run --file Demo/05_skills/01_SkillOptions.cs
 dotnet run --file Demo/06_agents/03_AgentOrchestration.cs
 ```
 
+### [02 · Tools](02_Tools/) · local Zakira.Recall MCP
+
+[06 Local Zakira.Recall](02_Tools/06_LocalMcp_ZakiraRecall.cs) launches `recall mcp` over stdio. Install the [Zakira.Recall](https://github.com/MoaidHathot/Zakira.Recall) .NET tool and make sure `recall --help` works in the terminal where you run the demo:
+
+```powershell
+dotnet tool install --global Zakira.Recall --version 0.6.1
+dotnet run --file Demo/02_Tools/06_LocalMcp_ZakiraRecall.cs
+dotnet run --file Demo/02_Tools/06_LocalMcp_ZakiraRecall.cs -- --providers
+```
+
+The default prompt fetches a Microsoft Learn page and cites it. Look for `[TOOL] zakira-recall-web_fetch`. Fetch uses a browser (Edge by default); see [Recall's browser setup](https://github.com/MoaidHathot/Zakira.Recall/blob/main/skills/zakira-recall/references/setup.md#2-browser-runtime) for Chromium. `--providers` calls `web_list_providers` to inspect the registered search providers without fetching a page.
+
 ### [04 · Prompts](04_prompts/)
 
 Each sequential demo uses one session. Each turn finishes before the next starts, so a follow-up can refer to an earlier answer or tool result. Changes made with `SetToolsAsync` or `SetModelAsync` carry forward; a `MessageOptions` override applies to just one send. **01 Parallel** uses two sessions so its calls can run independently.
@@ -40,3 +52,34 @@ Each sequential demo uses one session. Each turn finishes before the next starts
 | [02 Subagents](06_agents/02_Subagents.cs) | The parent delegates with `task`. `[START]` and `[DONE]` are runtime events from the reviewer. |
 | [03 Agent orchestration](06_agents/03_AgentOrchestration.cs) | C# runs a copywriter and tester concurrently, then passes **both** outputs to an editor for a single response. |
 | [04 Fleet mode](06_agents/04_FleetMode.cs) | `session.Rpc.Fleet.StartAsync(..., wait: true)` lets the runtime coordinate the workers. Watch `[WORKER]` and the coordinator's checklist. |
+| [05 Agent-scoped tool](06_agents/05_AgentScopedTool.cs) | `Agents.Default.ExcludedTools` hides `scan_code` from the parent. The security agent's `Tools` allows it. Watch `task` → security agent → `scan_code` → the C# scanner's `SEC-904` finding. |
+| [06 Specialist routing](06_agents/06_SpecialistRouting.cs) | One session registers security, performance and maintainability specialists. A full review calls all three; a narrower user prompt changes which workers start. |
+| [07 Implementor/reviewer discussion](06_agents/07_ImplementorReviewer.cs) | The parent relays the implementor's draft to the reviewer, then passes the draft **and the actual critique** back to the implementor for a revision and a test. Each round prints the runtime events and answer. |
+
+To compare routing, run the **same registration** with two different prompts. The timestamped `START`/`DONE` lines identify who actually ran:
+
+```powershell
+dotnet run --file Demo/06_agents/06_SpecialistRouting.cs
+dotnet run --file Demo/06_agents/06_SpecialistRouting.cs -- "Focus only on repeated database work."
+```
+
+### [07 · Sessions](07_sessions/)
+
+| File | What to look for |
+|---|---|
+| [00 Conversation history](07_sessions/00_ConversationHistory.cs) | Send two messages to the same `SessionId`. Read the user/assistant turns back in order with `GetEventsAsync()`. |
+| [01 Session isolation](07_sessions/01_SessionIsolation.cs) | Give a random label only to A. Ask A and B the same question: A can recall the label; B should answer `UNKNOWN`. |
+| [02 Resume a session](07_sessions/02_ResumeSession.cs) | Dispose the first handle, resume its ID and recover the original code. `DeleteSessionAsync` then removes that demo session. |
+| [03 Durable sessions](07_sessions/03_DurableSessions.cs) | Start, list, resume and delete a saved conversation across separate processes using the same store. Listing and deleting do not call the model. |
+
+Try **03** from the repository root. Each command launches a new process; the runtime keeps the history under `.workshop/07-sessions/durable` and the app only needs the ID to resume it there.
+
+```powershell
+dotnet run --file Demo/07_sessions/03_DurableSessions.cs -- start
+$id = Read-Host 'Paste the durable-demo-... ID printed by start'
+dotnet run --file Demo/07_sessions/03_DurableSessions.cs -- list
+dotnet run --file Demo/07_sessions/03_DurableSessions.cs -- resume $id
+dotnet run --file Demo/07_sessions/03_DurableSessions.cs -- delete $id
+```
+
+Compare the recovered code with the one printed by `start`. Disposing a handle preserves the stored history; deleting the session removes it. On resume, supply the tool configuration the new host should use.
