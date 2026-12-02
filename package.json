@@ -1,0 +1,7 @@
+{
+  "name": "github-copilot-sdk-demos",
+  "private": true,
+  "scripts": {
+    "check": "dotnet build agent -v:q && dotnet build comparison/Compare.cs -v:q && dotnet build examples/FirstTurn.cs -v:q && dotnet build examples/IssueOwner.cs -v:q && dotnet build examples/Skills.cs -v:q && dotnet build examples/CustomTool.cs -v:q && dotnet build examples/Sessions.cs -v:q && node --test checks/*.test.mjs"
+  }
+}

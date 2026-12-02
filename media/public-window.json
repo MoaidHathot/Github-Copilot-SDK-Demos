@@ -1,0 +1,7 @@
+{
+  "taskId":"P-fosdem-captions", "phase":{"number":1,"name":"Optional caption practice"},
+  "pointer":{"kind":"source","reference":"FOSDEM 2025, talk 4072; see media/README.md"},
+  "source":{"format":"timestamped-transcript","file":"rows.json"},
+  "asks":[{"id":"mentions","question":"Count the whole-word matches in the assigned caption window.","given":{"term":"container","start_sec":188,"end_sec":206},"output":{"mentions":"number"}}],
+  "output":{"template":{"task_id":"P-fosdem-captions","mentions":null}},"deadline_sec":90
+}

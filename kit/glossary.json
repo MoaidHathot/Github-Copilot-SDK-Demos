@@ -1,0 +1,4 @@
+{
+  "hand-back": {"definition":"A cited open item returned to its original owner for a decision.","source":"workshop-glossary/v1#hand-back"},
+  "needs-repro": {"definition":"The issue is waiting for a minimal failing example before an owner is assigned.","source":"workshop-glossary/v1#needs-repro"}
+}

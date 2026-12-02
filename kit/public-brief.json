@@ -1,0 +1,13 @@
+{
+  "taskId": "P-workshop-handoff",
+  "phase": {"number":2,"name":"Handoff"},
+  "pointer": {"kind":"source"},
+  "source": {"format":"timestamped-transcript","file":"issue.json"},
+  "asks": [
+    {"id":"first_commitment","question":"What is the full text of the earliest comment containing an explicit personal commitment, including its author prefix? Return null if absent.","output":{"first_commitment":"string or null"}},
+    {"id":"mentions","question":"Count whole-word matches in the assigned window.","given":{"term":"install","start_sec":19,"end_sec":89},"output":{"mentions":"number"}}
+  ],
+  "output":{"template":{"task_id":"P-workshop-handoff","first_commitment":null,"mentions":null}},
+  "deadline_sec":100,
+  "rules":["Use only the supplied rows. The window is half-open. Local practice only."]
+}

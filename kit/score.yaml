@@ -1,0 +1,14 @@
+# Workshop dialect. Names can change; dependencies, not file order, set the order.
+steps:
+  - name: listen
+    type: Read
+  - name: clerk
+    type: Prompt
+    dependsOn: [listen]
+    profile: guided
+  - name: witness
+    type: Verify
+    dependsOn: [clerk]
+  - name: handoff
+    type: Render
+    dependsOn: [witness]

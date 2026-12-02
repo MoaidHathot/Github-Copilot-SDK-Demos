@@ -1,0 +1,10 @@
+{
+  "rows": [
+    { "startSec": 4, "text": "Rin: The install guide lists the old package name. Who can update it?" },
+    { "startSec": 19, "text": "Ada: I'll update the install guide before Friday." },
+    { "startSec": 37, "text": "Bo: If the example still fails, I could test it on Linux." },
+    { "startSec": 58, "text": "Rin: The install command in the guide differs from the install-check script." },
+    { "startSec": 74, "text": "Bo: I'll add a Linux smoke test." },
+    { "startSec": 89, "text": "Ada: The install command should work on a clean machine." }
+  ]
+}

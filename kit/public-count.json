@@ -1,0 +1,11 @@
+{
+  "taskId": "P-workshop-window",
+  "phase": {"number":1,"name":"Issue triage"},
+  "pointer": {"kind":"source","reference":"Fictional issue comments; seconds since opening"},
+  "source": {"format":"timestamped-transcript","file":"issue.json"},
+  "given": {},
+  "asks": [{"id":"mentions","question":"Count whole-word matches in the assigned window.","given":{"term":"install","start_sec":19,"end_sec":89},"output":{"mentions":"number"}}],
+  "output": {"where":"stdout: exactly one JSON object","template":{"task_id":"P-workshop-window","mentions":null}},
+  "deadline_sec":90,
+  "rules":["Case-insensitive. Words consist of letters, digits, underscores or hyphens. Include the start, exclude the end. Local practice only."]
+}
