@@ -4,7 +4,7 @@ Run the examples from this checkout with the **.NET 10 SDK or later**. The C# fi
 
 For standalone, file-by-file examples of **prompts, skills, and agents**, see the [Demo index](Demo/README.md).
 
-For hands-on practice with **typed JSON responses**, try the [local Work IQ exercises](Exercises/README.md): list tomorrow's meetings, then summarize your last recorded meeting from its transcript or recap.
+For hands-on practice with **typed JSON responses**, try the [Work IQ exercises](Exercises/README.md) over local stdio or remote HTTP: list tomorrow's meetings, then summarize your last recorded meeting from its transcript or recap.
 
 | Show | Run from the repository root | What to look for |
 |---|---|---|
