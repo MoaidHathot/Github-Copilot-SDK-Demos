@@ -2,6 +2,8 @@
 
 Run these files **from the repository root** with .NET 10 or later and a signed-in GitHub Copilot account. Each `.cs` file references `Microsoft.Copilot.SDK` 2.0.4 directly; no project or launcher is needed.
 
+Keep demo setup and tool implementations in the `.cs` file being taught. Shared C# helper projects belong under `Exercises/`.
+
 ```powershell
 dotnet run --file Demo/04_prompts/00_Sequential.cs
 dotnet run --file Demo/05_skills/01_SkillOptions.cs

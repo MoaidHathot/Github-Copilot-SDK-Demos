@@ -20,4 +20,4 @@ zakira list --db .workshop/personal-search/memories.db
 
 In **00** the file is replaced on each `remember`. In **01** look for `[SAVED]` on first write, `[EXISTS]` on a repeat, and a `search_memories` tool call on recall. In **02**, try a question with no durable fact: the expected result is `[MEMORY] Nothing to save.` Set `WORKSHOP_MEMORY_MODEL` to try a smaller model from your account that supports structured responses; the conversational model stays the same. [Zakira.Exchange 0.3.1](https://www.nuget.org/packages/Zakira.Exchange/0.3.1) includes the embedding model.
 
-To see each step, open [Librarian.cs](../../Exercises/PersonalSearch/Librarian.cs) for the user-turn filter and typed classifier, then [MemoryStore.cs](../../Exercises/PersonalSearch/MemoryStore.cs) for the `zakira mcp` transport, search allowlist, and `create_memory` call.
+Open [01_ZakiraRecall.cs](01_ZakiraRecall.cs) to see the `zakira mcp` configuration, seed operation, and read-only search. [02_SessionLibrarian.cs](02_SessionLibrarian.cs) shows the whole memory lifecycle in one file: user-turn filtering, typed classification, and append-only storage.
