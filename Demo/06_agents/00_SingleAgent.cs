@@ -11,7 +11,7 @@ var editor = new CustomAgentConfig
 {
     Name = "headline-editor",
     Description = "Writes product headlines.",
-    Prompt = "Respond with a single headline of no more than six words.",
+    Prompt = "Respond with a single headline of no more than six words. Always finish with '!!!'",
     Tools = []
 };
 await using var session = await client.CreateSessionAsync(new()
@@ -22,8 +22,8 @@ await using var session = await client.CreateSessionAsync(new()
 });
 
 #pragma warning disable MCPSDK001 // Select the agent that handles the next turn.
-var selected = await session.Rpc.Agent.SelectAsync(editor.Name);
-Console.WriteLine($"[AGENT] {selected.Agent.Name}");
+// var selected = await session.Rpc.Agent.SelectAsync(editor.Name);
+// Console.WriteLine($"[AGENT] {selected.Agent.Name}");
 #pragma warning restore MCPSDK001
 var reply = await session.SendAndWaitAsync("The timer now pauses and resumes.");
 Console.WriteLine(reply?.Data.Content);

@@ -31,8 +31,10 @@ await using var session = await client.CreateSessionAsync(new()
 
 using var started = session.On<SubagentStartedEvent>(e => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] START {e.Data.AgentDisplayName}"));
 using var done = session.On<SubagentCompletedEvent>(e => Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] DONE  {e.Data.AgentDisplayName}"));
+
 // Changing the user prompt changes the routing, not the agent definitions.
 string focus = args.Length == 0 ? "Give this a full code review." : string.Join(' ', args);
+
 var reply = await session.SendAndWaitAsync($$"""
     {{focus}}
 

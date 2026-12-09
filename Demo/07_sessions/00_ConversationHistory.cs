@@ -12,9 +12,11 @@ await using var session = await client.CreateSessionAsync(new()
     Model = "auto",
     Tools = { AvailableTools = [] }
 });
+
 Console.WriteLine($"Session: {session.SessionId}");
 
 string label = "Timer-" + Guid.NewGuid().ToString("N")[..8];
+
 await session.SendAndWaitAsync($"The release label is {label}. Reply OK.");
 await session.SendAndWaitAsync("Repeat the release label from my first message.");
 

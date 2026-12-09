@@ -51,30 +51,47 @@ Each sequential demo uses one session. Each turn finishes before the next starts
 
 | File | What to look for |
 |---|---|
-| [00 Single agent](06_agents/00_SingleAgent.cs) | Register a `CustomAgentConfig` and select it through `session.Rpc.Agent`. |
+| [00 Single agent](06_agents/00_SingleAgent.cs) | Register `headline-editor` without selecting it. The default assistant answers the timer update. |
+| [00 Select at creation](06_agents/00_SingleAgent_00_Selected.cs) | Set `Agents.Selected = editor.Name`. `GetCurrentAsync()` prints which agent is active before the timer update. |
+| [00 Select after creation](06_agents/00_SingleAgent_01_SelectedAsync.cs) | `session.Rpc.Agent.SelectAsync(editor.Name)` switches the active agent before the send. `[AGENT]` prints the selected name. |
+| [00 Delegate with the task tool](06_agents/00_SingleAgent_02_ToolAutoSelect.cs) | The parent decides whether to use `task`. Look for `[START] headline-editor` on the headline request; try `-- "What is 2 + 2?"` to compare. |
 | [01 Agent skills](06_agents/01_AgentSkills.cs) | Assign `release-note` to the writer with `CustomAgentConfig.Skills`. |
 | [02 Subagents](06_agents/02_Subagents.cs) | The parent delegates with `task`. `[START]` and `[DONE]` are runtime events from the reviewer. |
 | [03 Agent orchestration](06_agents/03_AgentOrchestration.cs) | C# runs a copywriter and tester concurrently, then passes **both** outputs to an editor for a single response. |
 | [04 Fleet mode](06_agents/04_FleetMode.cs) | `session.Rpc.Fleet.StartAsync(..., wait: true)` lets the runtime coordinate the workers. Watch `[WORKER]` and the coordinator's checklist. |
 | [05 Agent-scoped tool](06_agents/05_AgentScopedTool.cs) | `Agents.Default.ExcludedTools` hides `scan_code` from the parent. The security agent's `Tools` allows it. Watch `task` → security agent → `scan_code` → the C# scanner's `SEC-904` finding. |
 | [06 Specialist routing](06_agents/06_SpecialistRouting.cs) | One session registers security, performance and maintainability specialists. A full review calls all three; a narrower user prompt changes which workers start. |
+| [06 Specialist routing with Fleet](06_agents/06_SpecialistRouting_00_Fleet.cs) | Run the same review with `Fleet.StartAsync`. `START`/`DONE` show worker activity; `[FLEET] Started=True` confirms Fleet activation after the turn finishes. |
 | [07 Implementor/reviewer discussion](06_agents/07_ImplementorReviewer.cs) | The parent relays the implementor's draft to the reviewer, then passes the draft **and the actual critique** back to the implementor for a revision and a test. Each round prints the runtime events and answer. |
 | [08 Per-agent models and tools](06_agents/08_PerAgentModelsAndTools.cs) | In one session, `inventory` gets one model and `keyboard_stock`; `pricing` gets a different model and `keyboard_price`. The parent delegates both lookups and combines their results. |
+| [09 Autopilot mode](06_agents/09_AutopilotMode.cs) | Switch to Autopilot and back. The SDK's `SessionModeChangedEvent` reports each change, without a model turn. |
+| [10 Autopilot checkpoints](06_agents/10_AutopilotCheckpoints.cs) | A simulated checker releases one item per conversation turn. Compare the host's actual check count and the SDK's continuation events. |
+| [11 Autopilot budget](06_agents/11_AutopilotBudget.cs) | Keep Autopilot on but set `MaxContinues`. Compare `-- 0` with `-- 1` for the same two-pass writing task; `[STOP]` gives the runtime's reason. |
 
 To compare routing, run the **same registration** with two different prompts. The timestamped `START`/`DONE` lines identify who actually ran:
 
 ```powershell
 dotnet run --file Demo/06_agents/06_SpecialistRouting.cs
 dotnet run --file Demo/06_agents/06_SpecialistRouting.cs -- "Focus only on repeated database work."
+dotnet run --file Demo/06_agents/06_SpecialistRouting_00_Fleet.cs -- "Focus only on repeated database work."
 ```
 
 Run **08** with `dotnet run --file Demo/06_agents/08_PerAgentModelsAndTools.cs`. It uses two IDs from your account's model catalog; pass `-- <inventory-model-id> <pricing-model-id>` to choose them. `ModelPolicy.Required` prevents fallback to the parent model. Compare `[CONFIG]` with `[TOOL]` and `[DONE]`: each specialist has its own tool allowlist, and `Agents.Default.ExcludedTools` hides both custom tools from the coordinator.
+
+Try **10** twice. Both runs send the same request **once**. Interactive mode can leave work pending until another user turn; Autopilot can supply that next turn. Look for `[TURN] Autopilot continuation` and compare `[RESULT]`, rather than treating a model's claim as success. The demo has a two-minute deadline; Autopilot may stop early and is not a guarantee of completion.
+
+```powershell
+dotnet run --file Demo/06_agents/10_AutopilotCheckpoints.cs
+dotnet run --file Demo/06_agents/10_AutopilotCheckpoints.cs -- --autopilot
+```
 
 ### [07 · Sessions](07_sessions/)
 
 | File | What to look for |
 |---|---|
 | [00 Conversation history](07_sessions/00_ConversationHistory.cs) | Send two messages to the same `SessionId`. Read the user/assistant turns back in order with `GetEventsAsync()`. |
+| [00 Resume conversation history](07_sessions/00_ConversationHistory_00_Resume.cs) | Pass the ID printed by **00 Conversation history** after `--`. One follow-up asks Copilot for the original release label. |
+| [00 Resume from the session list](07_sessions/00_ConversationHistory_01_Resume.cs) | List saved sessions and ask the most recently modified one for its release label. Pass `-- --random` to pick a session at random. The selected ID is marked with `*`. |
 | [01 Session isolation](07_sessions/01_SessionIsolation.cs) | Give a random label only to A. Ask A and B the same question: A can recall the label; B should answer `UNKNOWN`. |
 | [02 Resume a session](07_sessions/02_ResumeSession.cs) | Dispose the first handle, resume its ID and recover the original code. `DeleteSessionAsync` then removes that demo session. |
 | [03 Durable sessions](07_sessions/03_DurableSessions.cs) | Start, list, resume and delete a saved conversation across separate processes using the same store. Listing and deleting do not call the model. |
@@ -100,3 +117,7 @@ Compare the recovered code with the one printed by `start`. Disposing a handle p
 | [02 My Day](08_live/02_MyDay.cs) | A coordinator hands the actual agenda to a prep specialist, asks another to check Teams, Outlook and Work IQ for open requests, and combines their evidence with a live PR queue. |
 
 [Connection settings and run commands](08_live/README.md). Meeting prep and My Day take an optional `yyyy-MM-dd` after `--`.
+
+### [09 · Memory](09_memory/README.md)
+
+[One file note](09_memory/00_FileNote.cs) → [Zakira recall](09_memory/01_ZakiraRecall.cs) → [post-session librarian](09_memory/02_SessionLibrarian.cs). Each demo starts a fresh session. The last two use the same database as the [personal search exercises](../Exercises/PersonalSearch.md).

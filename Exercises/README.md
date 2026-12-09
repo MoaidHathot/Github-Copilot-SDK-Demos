@@ -1,4 +1,8 @@
-# Hands-on exercises: Work IQ with typed JSON responses
+# Hands-on exercises
+
+**[05–08 · Build a personal search agent](PersonalSearch.md)** — start with one sourced answer, add corporate research tools, then teach a fresh session to recall a project or a preferred procedure. Includes a synthetic practice path.
+
+## Work IQ with typed JSON responses
 
 Each exercise has a local and a remote version with the same prompt, C# response type, and JSON output. Run the commands from the repository root with .NET 10 or later. Use `copilot login` for the model and a Work IQ–enabled Microsoft 365 account for the meeting data. If needed, set `WORKSHOP_MODEL` to an available model that supports structured output.
 

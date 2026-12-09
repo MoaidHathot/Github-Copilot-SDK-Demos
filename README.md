@@ -6,6 +6,8 @@ For standalone examples of **MCP tools, prompts, skills, agents, and sessions**,
 
 For hands-on practice with **typed JSON responses**, try the [Work IQ exercises](Exercises/README.md) over local stdio or remote HTTP: list tomorrow's meetings, then summarize your last recorded meeting from its transcript or recap.
 
+For **personal search and memory**, follow [exercises 05–08](Exercises/PersonalSearch.md) from a one-question search to a research agent that recalls project aliases and procedures across runs. The [memory demos](Demo/09_memory/README.md) work without access to corporate data.
+
 | Show | Run from the repository root | What to look for |
 |---|---|---|
 | [Two live Dumpify reports](comparison/Compare.cs) | `dotnet run --file comparison/Compare.cs` | CLI chooses its own GitHub tool calls; C# fetches issues and comments directly. Both emit JSON. |
