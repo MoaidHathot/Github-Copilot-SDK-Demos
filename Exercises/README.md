@@ -2,7 +2,7 @@
 
 **[05–08 · Build a personal search agent](PersonalSearch.md)** — start with one sourced answer, add corporate research tools, then teach a fresh session to recall a project or a preferred procedure. Includes a synthetic practice path.
 
-**[09–11 · Standalone corporate research](CorpSearch.md)** — three single-file versions: search across M365 and EngHub, dispatch a Fleet worker per source, then hand the actual evidence to a frontier reasoning agent for a recommendation.
+**[09–11 · Corporate search with Astra 6.2](CorpSearch.md)** — enter your own question and get a cited answer at high reasoning effort. Compare sequential MCP searches, Fleet workers per source, and a separate Astra session that answers from the workers’ tool results.
 
 ## Work IQ with typed JSON responses
 

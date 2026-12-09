@@ -7,7 +7,7 @@ using System.Text.Json;
 using Microsoft.Copilot;
 
 bool seed = args is ["seed"];
-var home = Directory.CreateDirectory(Environment.GetEnvironmentVariable("PERSONAL_SEARCH_HOME") ?? ".workshop/personal-search").FullName;
+var home = Directory.CreateDirectory(".workshop/personal-search").FullName;
 string[] tools = seed ? ["get_memory", "create_memory"] : ["search_memories"];
 await using var client = new CopilotClient(new()
 {
@@ -16,14 +16,14 @@ await using var client = new CopilotClient(new()
 });
 await using var session = await client.CreateSessionAsync(new()
 {
-    Model = Environment.GetEnvironmentVariable("WORKSHOP_MODEL") ?? "auto",
+    Model = "auto",
     Tools = { AvailableTools = [.. tools.Select(t => $"mcp:memory-{t}")] },
     Mcp = { Servers = new Dictionary<string, McpServerConfig>
     {
         ["memory"] = new McpStdioServerConfig
         {
-            Command = "zakira", Tools = tools,
-            Args = ["mcp", "--database-path", Path.Combine(home, "memories.db"), "--access-mode", seed ? "append-only" : "read-only"]
+            Command = "dnx", Tools = tools,
+            Args = ["zakira", "mcp", "--database-path", Path.Combine(home, "memories.db"), "--access-mode", seed ? "append-only" : "read-only"]
         }
     } },
     Permissions = { OnRequest = PermissionHandler.ApproveAll }

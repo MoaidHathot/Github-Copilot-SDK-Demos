@@ -1,5 +1,5 @@
 <Project>
-  <!-- The hashed runfile temp path can push nested Copilot runtime assets past MAX_PATH. -->
+  <!-- Keep file-based apps' nested Copilot CLI assets below Windows MAX_PATH, with a separate obj/bin per file. -->
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT' and $(MSBuildProjectName.EndsWith('.cs'))">
     <ArtifactsPath>$(MSBuildProjectDirectory)/artifacts</ArtifactsPath>
     <IncludeProjectNameInArtifactsPaths>true</IncludeProjectNameInArtifactsPaths>

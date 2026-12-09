@@ -23,8 +23,14 @@ await using var client = new CopilotClient(new()
 });
 await using var session = await client.CreateSessionAsync(new()
 {
-    Model = Environment.GetEnvironmentVariable("WORKSHOP_MODEL") ?? "auto", Tools = { AvailableTools = [] },
-    SystemMessage = new() { Mode = SystemMessageMode.Append, Content = "Use this earlier user note as context:\n" + await File.ReadAllTextAsync(path) }
+    Model = "auto",
+    Tools = { AvailableTools = [] },
+    SystemMessage = new()
+    {
+        Mode = SystemMessageMode.Append,
+        Content = "Use this earlier user note as context:\n" + await File.ReadAllTextAsync(path)
+    }
 });
+
 var reply = await session.SendAndWaitAsync(args.Length == 0 ? "What project did I mention?" : string.Join(' ', args));
 Console.WriteLine(reply?.Data.Content);

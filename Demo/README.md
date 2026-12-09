@@ -14,7 +14,7 @@ dotnet run --file Demo/06_agents/03_AgentOrchestration.cs
 
 [01 Streaming events](00_Foundation/01_StreamingEvents.cs) prints the assistant's text as it arrives. Enable `Events.Streaming`, subscribe to `AssistantMessageDeltaEvent` before sending, and watch the same turn end with `SessionIdleEvent`.
 
-### [02 · Tools](02_Tools/) · local Zakira.Recall MCP
+### [02 · Tools](02_Tools/) · local Zakira MCP servers
 
 [06 Local Zakira.Recall](02_Tools/06_LocalMcp_ZakiraRecall.cs) launches `recall mcp` over stdio. Install the [Zakira.Recall](https://github.com/MoaidHathot/Zakira.Recall) .NET tool and make sure `recall --help` works in the terminal where you run the demo:
 
@@ -25,6 +25,15 @@ dotnet run --file Demo/02_Tools/06_LocalMcp_ZakiraRecall.cs -- --providers
 ```
 
 The default prompt fetches a Microsoft Learn page and cites it. Look for `[TOOL] zakira-recall-web_fetch`. Fetch uses a browser (Edge by default); see [Recall's browser setup](https://github.com/MoaidHathot/Zakira.Recall/blob/main/skills/zakira-recall/references/setup.md#2-browser-runtime) for Chromium. `--providers` calls `web_list_providers` to inspect the registered search providers without fetching a page.
+
+[10 YouTube highlights](02_Tools/10_LocalMcp_ZakiraReplay.cs) launches Recall and the latest stable [Zakira.Replay](https://github.com/MoaidHathot/Zakira.Replay) with `dnx`. Give it a captioned video: Copilot uses Recall for the title and selects up to three moments from Replay's transcript. Replay captures a JPEG at each chosen timestamp. The last line prints the full path to `highlights.md`; its image links are relative to the report.
+
+```powershell
+dnx Zakira.Replay --yes -- deps install media   # once, if current yt-dlp and ffmpeg aren't already available
+dotnet run --file Demo/02_Tools/10_LocalMcp_ZakiraReplay.cs -- "https://youtu.be/jNQXAC9IVRw"
+```
+
+If captions work but YouTube returns no frames, run `dnx Zakira.Replay --yes -- doctor` and update the `yt-dlp` it lists. An existing `ZAKIRA_REPLAY_YTDLP_PATH` takes precedence over Replay’s portable installation.
 
 ### [04 · Prompts](04_prompts/)
 

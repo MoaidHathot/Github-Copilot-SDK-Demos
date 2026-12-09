@@ -8,7 +8,7 @@ For hands-on practice with **typed JSON responses**, try the [Work IQ exercises]
 
 For **personal search and memory**, follow [exercises 05–08](Exercises/PersonalSearch.md) from a one-question search to a research agent that recalls project aliases and procedures across runs. The [memory demos](Demo/09_memory/README.md) work without access to corporate data.
 
-[Exercises 09–11](Exercises/CorpSearch.md) use standalone files to go from a corporate search to a parallel Fleet search and a frontier-model recommendation. For fixed choices and scores instead of chat, try the [decision-model demos](Demo/10_decision/README.md).
+[Exercises 09–11](Exercises/CorpSearch.md) answer your own corporate search query with Astra 6.2 at high reasoning effort: search each MCP, run the searches in parallel with Fleet, or hand the evidence to a separate Astra session. For fixed choices and scores instead of chat, try the [decision-model demos](Demo/10_decision/README.md).
 
 | Show | Run from the repository root | What to look for |
 |---|---|---|
@@ -26,6 +26,6 @@ For **personal search and memory**, follow [exercises 05–08](Exercises/Persona
 
 **Lab A:** start `node checks/calendar-fixture.mjs` in a second terminal for the synthetic calendar. Real Work IQ uses the full configured server catalog and organizer-provisioned, delegated **WorkIQ.Read**; the application only authorizes calendar reads. GitHub sign-in alone is not Microsoft 365 consent. [LABS.md](LABS.md) links the student methods, exercises and acceptance criteria. No calendar data belongs in AXII.
 
-**Verify without model calls:** `npm run check` (Node 22+ and .NET 10+; no npm dependencies). For live commands other than the Astra comparison, set `WORKSHOP_MODEL` to an enabled chat model if needed; the minimal first-turn file uses the runtime default or `COPILOT_MODEL`. Experimental SDK calls are pinned to `Microsoft.Copilot.SDK` 2.0.4.
+**Verify without model calls:** `npm run check` (Node 22+ and .NET 10+; no npm dependencies). The Astra comparison and corporate search exercises use `gpt-6.2-astra`. Other live exercises can use `WORKSHOP_MODEL` where documented; the minimal first-turn file uses the runtime default or `COPILOT_MODEL`. Experimental SDK calls are pinned to `Microsoft.Copilot.SDK` 2.0.4.
 
 See the [API teaching map](API-MAP.md) for slide numbers, SDK operations and learner checkpoints.
