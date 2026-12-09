@@ -8,6 +8,8 @@ For hands-on practice with **typed JSON responses**, try the [Work IQ exercises]
 
 For **personal search and memory**, follow [exercises 05–08](Exercises/PersonalSearch.md) from a one-question search to a research agent that recalls project aliases and procedures across runs. The [memory demos](Demo/09_memory/README.md) work without access to corporate data.
 
+[Exercises 09–11](Exercises/CorpSearch.md) use standalone files to go from a corporate search to a parallel Fleet search and a frontier-model recommendation. For fixed choices and scores instead of chat, try the [decision-model demos](Demo/10_decision/README.md).
+
 | Show | Run from the repository root | What to look for |
 |---|---|---|
 | [Two live Dumpify reports](comparison/Compare.cs) | `dotnet run --file comparison/Compare.cs` | CLI chooses its own GitHub tool calls; C# fetches issues and comments directly. Both emit JSON. |

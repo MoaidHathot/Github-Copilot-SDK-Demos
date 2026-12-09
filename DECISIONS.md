@@ -2,6 +2,8 @@
 
 **Teaching question:** the next line of the application needs a queue name. Why start a chat session and parse a sentence when the choices are already known?
 
+For standalone workshop files, see [Demo/10_decision](Demo/10_decision/README.md): catalog discovery, choice-based routing, and a combined boolean/score call.
+
 Open [DecisionDemo.cs](agent/DecisionDemo.cs). This uses the same official `Microsoft.Copilot.SDK` 2.0.4 NuGet package as [the first chat example](examples/FirstTurn.cs). It calls a different **experimental RPC**:
 
 | | Chat / structured response | Decision |

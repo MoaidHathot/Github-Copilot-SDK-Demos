@@ -2,6 +2,8 @@
 
 **[05–08 · Build a personal search agent](PersonalSearch.md)** — start with one sourced answer, add corporate research tools, then teach a fresh session to recall a project or a preferred procedure. Includes a synthetic practice path.
 
+**[09–11 · Standalone corporate research](CorpSearch.md)** — three single-file versions: search across M365 and EngHub, dispatch a Fleet worker per source, then hand the actual evidence to a frontier reasoning agent for a recommendation.
+
 ## Work IQ with typed JSON responses
 
 Each exercise has a local and a remote version with the same prompt, C# response type, and JSON output. Run the commands from the repository root with .NET 10 or later. Use `copilot login` for the model and a Work IQ–enabled Microsoft 365 account for the meeting data. If needed, set `WORKSHOP_MODEL` to an available model that supports structured output.

@@ -123,3 +123,9 @@ Compare the recovered code with the one printed by `start`. Disposing a handle p
 ### [09 · Memory](09_memory/README.md)
 
 [One file note](09_memory/00_FileNote.cs) → [Zakira recall](09_memory/01_ZakiraRecall.cs) → [post-session librarian](09_memory/02_SessionLibrarian.cs). Each demo starts a fresh session. The last two use the same database as the [personal search exercises](../Exercises/PersonalSearch.md).
+
+[03 Memory chat](09_memory/03_MemoryChat.cs) runs without arguments or seeding. Chat until `/exit`, wait for the librarian, then run it again and ask what it remembers.
+
+### [10 · Decision models](10_decision/README.md)
+
+[List decision models](10_decision/00_DecisionCatalog.cs), [route a request with a choice](10_decision/01_RouteRequest.cs), then [ask boolean and score questions together](10_decision/02_AssessEvidence.cs).
