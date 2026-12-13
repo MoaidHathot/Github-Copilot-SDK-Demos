@@ -47,7 +47,7 @@ session.On<ToolExecutionStartEvent>(evt =>
 });
 
 var response = await session.SendAndWaitAsync($"""
-    Use Work IQ to read my calendar for tomorrow, {DateTime.Today.AddDays(1):yyyy-MM-dd} ({TimeZoneInfo.Local.Id}).
+    Show me my calendar for tomorrow, {DateTime.Today.AddDays(1):yyyy-MM-dd} ({TimeZoneInfo.Local.Id}).
     List my meetings in time order. If you cannot read the calendar, say so.
     """);
 

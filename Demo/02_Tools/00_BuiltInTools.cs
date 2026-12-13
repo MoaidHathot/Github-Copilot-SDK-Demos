@@ -18,12 +18,11 @@ await session.Rpc.Tools.InitializeAndValidateAsync();
 
 // Retrieve the available tools.
 var metadata = await session.Rpc.Tools.GetCurrentMetadataAsync();
+var tools = metadata.Tools ?? [];
 
-foreach (var tool in metadata.Tools.OrderBy(t => t.Name))
+Console.WriteLine($"Built-in tools ({tools.Count()}):");
+foreach (var tool in tools.OrderBy(t => t.Name))
 {
-    Console.WriteLine($"{tool.Name}");
-    Console.WriteLine($"  {tool.Description}");
-    Console.WriteLine();
+    var summary = (tool.Description ?? "").Trim().Split(['.', '\r', '\n'], 2)[0];
+    Console.WriteLine($"  {tool.Name,-24}  {summary}");
 }
-
-Console.WriteLine($"Total tools: {metadata.Tools.Count()}");

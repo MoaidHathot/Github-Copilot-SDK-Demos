@@ -24,7 +24,8 @@ if (model is null || !ids.Contains(model))
 string request = args.Length == 0 ? "The install guide still tells users to install the retired package." : string.Join(' ', args);
 var question = new DecisionQuestionChoice
 {
-    Name = "queue", Instructions = "Which queue should handle the reported issue?",
+    Name = "queue",
+    Instructions = "Which queue should handle the reported issue?",
     Options = [new() { Value = "docs", Description = "Incorrect documentation or examples." },
                new() { Value = "product", Description = "Incorrect software behavior." },
                new() { Value = "needs_info", Description = "Not enough information to route." }]

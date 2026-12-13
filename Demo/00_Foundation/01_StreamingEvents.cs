@@ -19,4 +19,5 @@ using var turn = session.On<AssistantTurnStartEvent>(_ => Console.Write("[turn s
 using var chunks = session.On<AssistantMessageDeltaEvent>(e => Console.Write(e.Data.DeltaContent));
 using var idle = session.On<SessionIdleEvent>(_ => Console.WriteLine("\n[session idle]"));
 
+Console.WriteLine("asking");
 await session.SendAndWaitAsync("Explain streaming to a new developer in three short sentences.");

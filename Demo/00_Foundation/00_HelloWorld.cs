@@ -9,9 +9,10 @@ await using var client = new CopilotClient(new()
 
 await using var session = await client.CreateSessionAsync(new()
 {
-    Model = "gpt-6.2-astra"
+    Model = "gpt-6.2-astra",
 });
 
+Console.WriteLine("asking");
 var response = await session.SendAndWaitAsync("Explain dependency injection in one sentence.");
 
 Console.WriteLine(response?.Data.Content);
