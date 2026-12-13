@@ -25,8 +25,6 @@ await using var session = await client.CreateSessionAsync(new()
     }
 });
 
-session.
-
 // Send a prompt.
 var response = await session.SendAndWaitAsync( "Read secret.txt and tell me its exact content. Do not guess.");
 
